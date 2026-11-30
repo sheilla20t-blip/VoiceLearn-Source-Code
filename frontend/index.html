@@ -1,0 +1,671 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceLearn âœ¦ Your Learning Universe</title>
+  <link rel="stylesheet" href="styles.css">
+ <script>
+  window.VOICELEARN_API_URL = "";
+</script>
+  <script type="module" src="/app.js"></script>
+</head>
+
+<body>
+  <div class="starfield" aria-hidden="true"></div>
+
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="VoiceLearn home">
+      <span class="brand-icon">✦</span>
+      <span>VoiceLearn</span>
+    </a>
+
+    <p class="sidebar-label">YOUR UNIVERSE</p>
+
+    <nav class="navigation" aria-label="Main navigation">
+  <button class="nav-item active" data-page="home">✧ <span>Home</span></button>
+  <button class="nav-item" data-page="record">◉ <span>Record lesson</span></button>
+  <button class="nav-item" data-page="lumi-chat">✎ <span>Chat with Lumi</span></button>
+  <button class="nav-item" data-page="transcripts">▤ <span>Transcripts</span></button>
+  <button class="nav-item" data-page="quizzes">✧ <span>Quizzes</span></button>
+  <button class="nav-item" data-page="my-quizzes">▤ <span>My Quizzes</span></button>
+  <button class="nav-item" data-page="progress">◈ <span>My progress</span></button>
+
+  <button class="nav-item" data-page="student-classes" id="student-classes-nav" hidden>
+    ▤ <span>My classes</span>
+  </button>
+
+  <button class="nav-item" data-page="teacher-dashboard" id="teacher-dashboard-nav" hidden>
+    ▦ <span>Teacher dashboard</span>
+  </button>
+</nav>
+</button>
+</nav>
+
+    <div class="sidebar-bottom">
+      <div class="mini-creature" aria-hidden="true">✦</div>
+      <p class="companion-title">Your learning companion</p>
+      <p class="companion-caption">Little steps, big discoveries.</p>
+      <div class="status"><span class="status-dot"></span> Ready to explore</div>
+    </div>
+  </aside>
+
+
+  <main class="main-content">
+
+
+<!-- ROLE SELECTION SCREEN -->
+<div id="role-screen">
+  <section id="role-selector" class="role-selector">
+   <h2>✨ Who's exploring VoiceLearn today?</h2>
+    <p>Choose your learning universe.</p>
+
+<div class="role-options">
+  <button type="button" class="role-card" data-role="student">
+    Student
+    <span>Learn, chat, and track your progress</span>
+  </button>
+
+  <button type="button" class="role-card" data-role="teacher">
+    Teacher
+    <span>Prepare lessons and support your class</span>
+  </button>
+</div>
+
+
+    <p id="role-message" aria-live="polite">
+      Choose a role to get started!
+    </p>
+  </section>
+</div>
+
+<!-- LOGIN AND REGISTRATION SCREEN -->
+<section id="auth-screen" hidden>
+  <div class="auth-card">
+    <h2 id="auth-heading">Welcome to VoiceLearn ✨</h2>
+    <p id="auth-description">Sign in to continue your learning journey.</p>
+
+    <form id="auth-form">
+
+      <div id="auth-name-field" hidden>
+        <label for="auth-name">Full name</label>
+        <input
+          id="auth-name"
+          type="text"
+          placeholder="Enter your full name"
+          autocomplete="name"
+        >
+      </div>
+
+      <div id="auth-invitation-field" hidden>
+  <label for="auth-invitation-code">Teacher invitation code</label>
+  <input
+    id="auth-invitation-code"
+    type="password"
+    placeholder="Enter your invitation code"
+    autocomplete="off"
+  >
+</div>
+
+      <label for="auth-email">Email address</label>
+      <input
+        id="auth-email"
+        type="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required
+      >
+
+      <label for="auth-password">Password</label>
+      <input
+        id="auth-password"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        minlength="8"
+        required
+      >
+
+      <button id="auth-submit" type="submit">
+        Sign in
+      </button>
+
+    </form>
+
+    <p id="auth-toggle">
+      Don't have an account?
+      <button id="auth-switch" type="button">Create one</button>
+    </p>
+
+    <p id="auth-message" role="status" aria-live="polite"></p>
+
+    <button id="auth-back" type="button">
+              &larr; Back to role selection
+    </button>
+  </div>
+</section>
+
+<!-- HOME DASHBOARD -->
+<div id="home-screen" hidden>
+
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL LEARNING UNIVERSE</p>
+          <h1 id="greeting">A little magic, a lot of learning <span>✦</span></h1>
+          <p class="subtitle">Every question opens a new world.</p>
+        </div>
+        <button
+  class="profile-button"
+  id="profile-button"
+  type="button"
+  aria-label="Open your profile"
+>
+  <span id="profile-avatar-small">✨</span>
+</button>
+      </header>
+<!-- PROFILE PANEL -->
+<section id="profile-panel" class="profile-panel" hidden>
+  <div class="profile-panel-header">
+    <h2>Your little corner ✨</h2>
+    <button id="close-profile" type="button" aria-label="Close profile">✕</button>
+  </div>
+
+  <div class="profile-avatar-preview" id="profile-avatar-preview">
+    ✨
+  </div>
+
+  <h3 id="profile-name">Your name</h3>
+  <p id="profile-email">Your email</p>
+  <p id="profile-role">Student</p>
+
+  <button id="customize-avatar" type="button">
+    ✨ Customize my avatar
+  </button>
+
+  <button id="logout-button" type="button">
+    Log out
+  </button>
+</section>
+
+
+<!-- AVATAR CREATOR -->
+<section id="avatar-editor" class="avatar-editor" hidden>
+  <div class="avatar-editor-card">
+    <button id="close-avatar-editor" type="button" aria-label="Close avatar creator">âœ•</button>
+
+    <div class="avatar-editor-heading">
+      <p class="eyebrow">YOUR PERSONAL CHARACTER</p>
+      <h2>Create your avatar <span>✦</span></h2>
+      <p class="avatar-subtitle">Build a character that feels like you.</p>
+    </div>
+
+    <div class="avatar-studio-layout">
+      <div class="avatar-stage">
+        <div class="avatar-stage-glow"></div>
+        <div id="avatar-preview" class="avatar-preview" aria-label="Live full-body avatar preview">
+          ✨
+        </div>
+        <p class="avatar-stage-caption">Your character</p>
+      </div>
+
+      <div class="avatar-studio-controls">
+        <p class="avatar-control-title">CUSTOMIZE YOUR LOOK</p>
+<div class="avatar-gender-picker">
+  <p>Choose your character</p>
+
+  <div class="avatar-gender-options">
+    <button type="button" class="avatar-gender-option" data-gender="female">
+      <span>👩</span>
+      <small>Female</small>
+    </button>
+
+    <button type="button" class="avatar-gender-option" data-gender="male">
+      <span>👨</span>
+      <small>Male</small>
+    </button>
+  </div>
+</div>
+
+       <div class="avatar-categories" role="group" aria-label="Avatar categories">
+  <button class="avatar-category active" type="button" data-category="skin" aria-pressed="true">
+    <span>◉</span><small>Skin</small>
+  </button>
+
+   <button class="avatar-category" type="button" data-category="hair" aria-pressed="false">
+    <span>✂</span><small>Hair</small>
+  </button>
+
+  <button class="avatar-category" type="button" data-category="hairColor" aria-pressed="false">
+    <span>🎨</span><small>Hair colour</small>
+  </button>
+
+  <button class="avatar-category" type="button" data-category="clothes" aria-pressed="false">
+    <span>👕</span><small>Clothing</small>
+  </button>
+
+  <button class="avatar-category" type="button" data-category="outfit" aria-pressed="false">
+    <span>🖌</span><small>Colour</small>
+  </button>
+
+ <button class="avatar-category" type="button" data-category="accessory" aria-pressed="false">
+    <span>✨</span><small>Extras</small>
+  </button>
+</div>
+
+        <p class="avatar-choice-heading">Choose your style</p>
+        <div id="avatar-choices" class="avatar-choices" aria-live="polite"></div>
+        <p class="avatar-hint">Tap a look to see it on your character.</p>
+
+        <button id="save-avatar" type="button">Save my avatar ✨</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <section class="world-panel" id="home">
+        <div class="world-glow"></div>
+        <div class="floating-star star-on">✦</div>
+        <div class="floating-star star-two">✧</div>
+        <div class="floating-star star-three">✦</div>
+
+        <div class="world-copy">
+          <span class="world-badge">✧ YOUR SPACE TO GROW</span>
+          <h2>Where will curiosity<br>take you today?</h2>
+          <p>Choose a portal and let's discover something new.</p>
+          <div class="world-note">
+ <span>✦</span>
+  Your next discovery awaits
+</div>
+        </div>
+
+        <div class="creature-scene">
+          <div class="creature-orbit orbit-one"></div>
+          <div class="creature-orbit orbit-two"></div>
+          <div class="creature-aura"></div>
+
+
+<div class="creature" id="creature"
+     role="img" aria-label="Your magical learning companion">
+
+  <span class="creature-ear ear-left"></span>
+  <span class="creature-ear ear-right"></span>
+  <span class="creature-horn">✦</span>
+
+  <div class="creature-face">
+    <span class="eye eye-left"></span>
+    <span class="eye eye-right"></span>
+    <span class="cheek cheek-left"></span>
+    <span class="cheek cheek-right"></span>
+    <span class="mouth"></span>
+  </div>
+
+  <span class="creature-belly"></span>
+  <span class="creature-sparkle sparkle-left">✧</span>
+  <span class="creature-sparkle sparkle-right">✦</span>
+</div>
+
+          <div class="creature-shadow"></div>
+          <div class="creature-caption">Lumi <span>✦</span> your little guide</div>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">PICK YOUR NEXT ADVENTURE</p>
+          <h2>Your magical portals</h2>
+        </div>
+        <span class="section-count">05 destinations✧</span>
+      </section>
+
+      <section class="portal-grid" aria-label="Learning portals">
+        <button class="portal-card portal-pink" data-page="record">
+          <span class="portal-art">
+  <span class="portal-ring">◉</span>
+  <span class="portal-star">✦</span>
+</span>
+          <span class="portal-title">Record lesson</span>
+          <span class="portal-description">Capture today's discoveries</span>
+          <span class="portal-arrow">↗</span>
+        </button>
+
+        <button class="portal-card portal-blue" data-page="lumi-chat">
+          <span class="portal-art">
+            <span class="portal-ring">♫</span>
+  <span class="portal-star">✧</span>
+          </span>
+          <span class="portal-title">Chat with Lumi</span>
+          <span class="portal-description">Type, speak, and explore ideas</span>
+          <span class="portal-arrow">↗</span>
+        </button>
+
+
+<button class="portal-card portal-cyan" data-page="transcripts">
+  <span class="portal-art">
+    <span class="portal-ring">✎</span>
+  <span class="portal-star">✧</span>
+  </span>
+  <span class="portal-title">Transcripts</span>
+  <span class="portal-description">Revisit your lesson notes</span>
+  <span class="portal-arrow">↗</span>
+</button>
+
+<button class="portal-card portal-yellow" data-page="quizzes">
+  <span class="portal-art">
+    <span class="portal-ring">▤</span>
+    <span class="portal-star">✧</span>
+  </span>
+  <span class="portal-title">Quizzes</span>
+  <span class="portal-description">See what you've discovered</span>
+  <span class="portal-arrow">↗</span>
+</button>
+
+<button class="portal-card portal-green" data-page="progress">
+  <span class="portal-art">
+    <span class="portal-ring">✧</span>
+    <span class="portal-star">✦</span>
+  </span>
+  <span class="portal-title">My progress</span>
+  <span class="portal-description">Celebrate every little win</span>
+  <span class="portal-arrow">↗</span>
+</button>
+
+      </section>
+
+      <section class="bottom-grid">
+        <article class="info-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">YOUR JOURNEY</p>
+              <h3>A little progress counts</h3>
+            </div>
+            <span class="card-icon">✧</span>
+          </div>
+          <p class="muted">Your learning stats will appear here as you use VoiceLearn.</p>
+          <div class="progress-track"><span></span></div>
+          <p class="progress-caption">Your first adventure is waiting!</p>
+        </article>
+
+        <article class="info-card recent-card">
+          <p class="eyebrow">RECENT ACTIVITY</p>
+          <h3>Your discoveries, collected</h3>
+          <div class="empty-activity">
+            <span>✦</span>
+            <p>Your saved lessons will appear here.</p>
+          </div>
+        </article>
+      </section>
+
+      <footer>Made for curious minds <span>✦</span> One discovery at a time</footer>
+    </div>
+
+    <!-- TEXT CHAT SCREEN -->
+    <section id="text-chat-screen" class="chat-screen" hidden>
+      <header class="chat-header">
+        <p class="eyebrow">YOUR LEARNING COMPANION</p>
+        <h2>💬 Chat with Lumi</h2>
+        <p>Ask a question, type a message, or talk to Lumi.</p>
+      </header>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite">
+        <div class="chat-bubble ai">
+          ✨ Hi! I'm Lumi. What would you like to learn today?
+        </div>
+      </div>
+
+      <p id="voice-chat-status" class="chat-voice-status" role="status" aria-live="polite">
+        Ready when you are. Type or use the microphone.
+      </p>
+
+      <form id="chat-form" class="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Message Lumi..."
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Send ✨</button>
+        <div class="chat-voice-controls">
+          <label for="voice-chat-language">Voice language
+            <select id="voice-chat-language">
+              <option value="ar-EG">Arabic (Egyptian)</option>
+              <option value="en-US">English</option>
+            </select>
+          </label>
+          <button id="start-voice-chat" type="button">🎙️ Speak</button>
+          <button id="stop-voice-chat" type="button"> ■ Stop voice</button>
+        </div>
+      </form>
+
+      <button id="chat-home" type="button">← Back to home</button>
+    </section>
+
+<!-- LIVE RECORDING SCREEN -->
+<section id="record-screen" class="record-screen" hidden>
+  <header class="record-header">
+    <p class="eyebrow">YOUR LEARNING UNIVERSE</p>
+    <h2>🎙️ Capture the magic</h2>
+
+  </header>
+
+  <div class="record-card">
+    <div id="record-orb" class="record-orb">🎙️</div>
+    <p id="record-status">Ready when you are ✨</p>
+    <p id="record-timer" class="record-timer">00:00</p>
+
+    <div class="record-controls">
+      <button id="start-recording" type="button">
+        ● Start recording
+      </button>
+      <button id="stop-recording" type="button" disabled>
+        ■ Stop & save
+      </button>
+    </div>
+
+    <p class="record-note">
+      🔒 Record only with everyone's agreement.
+    </p>
+  </div>
+
+  <section class="saved-recordings">
+    <h3>🎧 Your saved recordings</h3>
+    <button id="refresh-recordings" type="button">
+      ↻ Refresh recordings
+    </button>
+    <div id="recordings-list">
+      <p>Your saved recordings will appear here.</p>
+    </div>
+  </section>
+
+  <button id="record-home" type="button">← Back to home</button>
+</section>
+
+<!-- TRANSCRIPTS SCREEN -->
+<section id="transcripts-screen" class="transcripts-screen" hidden>
+  <header class="record-header">
+    <p class="eyebrow">YOUR LEARNING UNIVERSE</p>
+    <h2>📚 Your lesson transcripts</h2>
+    <p>Explore the words and ideas captured from your lessons.</p>
+  </header>
+
+  <div class="transcripts-card">
+    <div class="transcripts-toolbar">
+      <h3>✨ Saved transcripts</h3>
+      <button id="refresh-transcripts" type="button">
+        ↻ Refresh
+      </button>
+    </div>
+
+    <div id="transcripts-list">
+      <p>Your saved transcripts will appear here.</p>
+    </div>
+  </div>
+
+  <button id="transcripts-home" type="button" class="back-button">
+    ← Back to home
+  </button>
+</section>
+
+<!-- QUIZ CREATION SCREEN -->
+<section id="quiz-screen" class="quiz-screen" hidden>
+  <button type="button" id="quiz-home" class="back-button">
+    ← Back
+  </button>
+
+  <div class="quiz-card">
+    <h1>✨ Create a quiz with Lumi</h1>
+    <p>Choose a school subject and topic, and Lumi will create a quiz for you!</p>
+    <div class="quiz-upload-section">
+  <label for="quiz-pdf">📚 Upload your lesson (PDF)</label>
+
+  <input
+    type="file"
+    id="quiz-pdf"
+    accept=".pdf,application/pdf"
+  />
+
+  <p id="quiz-pdf-status" role="status">
+    Upload a lesson PDF to help Lumi create questions from your material.
+  </p>
+</div>
+
+    <label for="quiz-subject">School subject</label>
+    <select id="quiz-subject">
+      <option value="">Choose a subject</option>
+      <option>Mathematics</option>
+      <option>Science</option>
+      <option>English</option>
+      <option>History</option>
+      <option>Geography</option>
+      <option>Other</option>
+    </select>
+
+    <label for="quiz-topic">Custom topic (optional)</label>
+    <input
+      id="quiz-topic"
+      type="text"
+      placeholder="e.g. Fractions, Ancient Egypt..."
+    />
+
+    <label for="quiz-difficulty">Difficulty</label>
+    <select id="quiz-difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <label for="quiz-count">Number of questions</label>
+    <select id="quiz-count">
+      <option value="5">5</option>
+      <option value="10">10</option>
+      <option value="15" selected>15</option>
+      <option value="20">20</option>
+    </select>
+
+
+    <button type="button" id="generate-quiz">
+      ✨ Generate my quiz
+    </button>
+    <p id="quiz-status" role="status"></p>
+
+
+
+    <div id="quiz-results" class="quiz-results" hidden></div>
+
+    </div>
+</section>
+<!-- MY SAVED QUIZZES SCREEN -->
+<section id="my-quizzes-screen" class="quiz-screen" hidden>
+  <button type="button" id="my-quizzes-home" class="back-button">
+    ← Back
+  </button>
+
+  <div class="quiz-card">
+    <h1>📚 My Quizzes</h1>
+    <p>Open and continue your saved quizzes.</p>
+
+    <section
+      id="saved-quizzes"
+      class="saved-quizzes"
+      aria-live="polite"
+    ></section>
+
+    <p id="saved-quiz-status" role="status"></p>
+    <div id="saved-quiz-preview" class="quiz-results" hidden></div>
+  </div>
+</section>
+
+<!-- TEACHER DASHBOARD -->
+<section id="teacher-dashboard-screen" class="quiz-screen" hidden>
+  <button type="button" class="back-button" id="teacher-dashboard-home">
+    ← Back
+  </button>
+
+  <div class="quiz-card">
+    <h1>📚 Teacher dashboard</h1>
+    <p>Manage your classes and the students learning with you.</p>
+
+    <h2>Create a class</h2>
+    <label for="teacher-class-name">Class name</label>
+    <input
+      type="text"
+      id="teacher-class-name"
+      placeholder="e.g. Biology – Grade 10"
+    />
+    <button type="button" id="create-class-button">
+      Create class
+    </button>
+    <p id="teacher-class-message" role="status"></p>
+
+    <h2>Your classes</h2>
+    <div id="teacher-classes-list">
+      <p>Your classes will appear here.</p>
+    </div>
+
+    <h2>Add a student</h2>
+    <label for="teacher-class-select">Choose a class</label>
+    <select id="teacher-class-select">
+      <option value="">Choose a class</option>
+    </select>
+
+    <label for="student-email">Student's registered email</label>
+    <input
+      type="email"
+      id="student-email"
+      placeholder="student@example.com"
+    />
+    <button type="button" id="enroll-student-button">
+      Add student
+    </button>
+    <p id="teacher-enroll-message" role="status"></p>
+  </div>
+</section>
+
+<!-- STUDENT MY CLASSES -->
+<section id="student-classes-screen" class="quiz-screen" hidden>
+  <button type="button" class="back-button" id="student-classes-home">
+    ← Back
+  </button>
+
+  <div class="quiz-card">
+    <h1>📚 My classes</h1>
+    <p>Here are the classes your teacher has enrolled you in.</p>
+
+    <div id="student-classes-list">
+      <p>Your classes will appear here.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
+
+<!-- Permission test -->
+
+<!-- Permission test -->
+
+<!-- Permission test -->

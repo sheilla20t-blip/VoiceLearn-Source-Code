@@ -1,0 +1,17 @@
+﻿.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+backend/recordings/
+recordings/
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+.DS_Store

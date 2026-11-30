@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceLearn — Avatar Studio</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f5f1ff;
+      color: #29233b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    header span {
+      color: #8c69d8;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .studio {
+      width: min(950px, 100%);
+      min-height: 600px;
+      background: white;
+      border-radius: 28px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 25px;
+      box-shadow: 0 15px 45px #44316b12;
+    }
+
+    .preview {
+      min-height: 500px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #eee7ff, #d9e9ff);
+    }
+
+    #avatar-canvas {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      display: block;
+    }
+
+    .controls {
+      padding: 15px 5px;
+    }
+
+    .controls h2 {
+      margin-top: 0;
+    }
+
+    .controls p {
+      color: #777187;
+      line-height: 1.5;
+    }
+
+    .controls button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: #eee8ff;
+      color: #6545a9;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .controls button:hover {
+      background: #e1d5ff;
+    }
+
+    @media (max-width: 700px) {
+      .studio {
+        grid-template-columns: 1fr;
+      }
+
+      .preview {
+        min-height: 420px;
+      }
+
+      #avatar-canvas {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>VoiceLearn <span>Avatar Studio ✨</span></h1>
+  </header>
+
+  <main>
+    <section class="studio">
+      <div class="preview" id="avatar-canvas"></div>
+
+      <aside class="controls">
+        <h2>Your character</h2>
+        <p>This is the beginning of your 3D avatar creator. We'll add appearance and outfit customization next.</p>
+
+        <button id="rotate-button">Pause rotation</button>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module">
+    import * as THREE from "three";
+    const container = document.getElementById("avatar-canvas");
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#e9e2ff");
+
+    const camera = new THREE.PerspectiveCamera(
+      35,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      100
+    );
+
+    camera.position.set(0, 1.5, 7);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true
+    });
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    container.appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.HemisphereLight(
+      0xffffff, 0x9b8bbd, 2
+    );
+    scene.add(ambientLight);
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 3);
+    mainLight.position.set(3, 5, 5);
+    scene.add(mainLight);
+
+    const avatar = new THREE.Group();
+    scene.add(avatar);
+
+    function material(color) {
+      return new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.8
+      });
+    }
+
+    function sphere(x, y, z, sx, sy, sz, color) {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 32, 24),
+        material(color)
+      );
+
+      mesh.position.set(x, y, z);
+      mesh.scale.set(sx, sy, sz);
+      mesh.castShadow = true;
+      avatar.add(mesh);
+      return mesh;
+    }
+
+    function limb(start, end, radius, color) {
+      const direction = new THREE.Vector3(
+        end[0] - start[0],
+        end[1] - start[1],
+        end[2] - start[2]
+      );
+
+      const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius, radius, direction.length(), 16),
+        material(color)
+      );
+
+      mesh.position.set(
+        (start[0] + end[0]) / 2,
+        (start[1] + end[1]) / 2,
+        (start[2] + end[2]) / 2
+      );
+
+      mesh.quaternion.setFromUnitVectors(
+        new THREE.Vector3(0, 1, 0),
+        direction.normalize()
+      );
+
+      mesh.castShadow = true;
+      avatar.add(mesh);
+    }
+
+    // Body
+    sphere(0, 0.2, 0, 0.65, 0.85, 0.4, "#9b7be8");
+
+    // Neck and head
+    sphere(0, 1.1, 0, 0.2, 0.3, 0.2, "#d99d78");
+    sphere(0, 1.85, 0, 0.65, 0.75, 0.55, "#d99d78");
+
+    // Hair
+    sphere(0, 2.22, -0.05, 0.67, 0.48, 0.58, "#49302b");
+    sphere(-0.48, 1.95, 0.05, 0.18, 0.48, 0.3, "#49302b");
+    sphere(0.48, 1.95, 0.05, 0.18, 0.48, 0.3, "#49302b");
+
+    // Eyes
+    sphere(-0.23, 1.88, 0.49, 0.065, 0.09, 0.04, "#30243a");
+    sphere(0.23, 1.88, 0.49, 0.065, 0.09, 0.04, "#30243a");
+
+    // Smile
+    sphere(0, 1.58, 0.51, 0.13, 0.035, 0.035, "#9b4f5c");
+
+    // Arms
+    limb([-0.55, 0.65, 0], [-0.95, -0.1, 0], 0.14, "#d99d78");
+    limb([0.55, 0.65, 0], [0.95, -0.1, 0], 0.14, "#d99d78");
+
+    // Hands
+    sphere(-0.95, -0.12, 0, 0.16, 0.16, 0.16, "#d99d78");
+    sphere(0.95, -0.12, 0, 0.16, 0.16, 0.16, "#d99d78");
+
+    // Legs
+    limb([-0.28, -0.4, 0], [-0.3, -1.3, 0], 0.2, "#4d527d");
+    limb([0.28, -0.4, 0], [0.3, -1.3, 0], 0.2, "#4d527d");
+
+    // Shoes
+    sphere(-0.3, -1.35, 0.08, 0.25, 0.14, 0.38, "#ffffff");
+    sphere(0.3, -1.35, 0.08, 0.25, 0.14, 0.38, "#ffffff");
+
+    // Floor shadow
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(1.4, 48),
+      new THREE.MeshBasicMaterial({
+        color: "#bcb0df",
+        transparent: true,
+        opacity: 0.35
+      })
+    );
+
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -1.52;
+    avatar.add(floor);
+
+    let rotating = true;
+
+    document.getElementById("rotate-button").addEventListener("click", (event) => {
+      rotating = !rotating;
+      event.target.textContent = rotating
+        ? "Pause rotation"
+        : "Resume rotation";
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (rotating) {
+        avatar.rotation.y += 0.005;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener("resize", () => {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    });
+  </script>
+</body>
+</html>
